@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Meridiano · Explorador de ubicación",
+  "short_name": "Meridiano",
+  "description": "Mapa de ubicación, seguimiento y avisos de llegada.",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6ef",
+  "theme_color": "#174c44",
+  "icons": [
+    { "src": "brujula.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

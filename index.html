@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174c44">
+  <title>Meridiano · Explorador de ubicación</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="brujula.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m10 7h-3m-7 10v-3M2 12h3"/></symbol>
+    <symbol id="map-icon" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2Zm6-2v15m8-12v15"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+    <symbol id="waves" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9m9-9a6.4 6.4 0 0 1 0 9M4 4a11.3 11.3 0 0 0 0 16M20 4a11.3 11.3 0 0 1 0 16"/></symbol>
+  </svg>
+  <header><div class="topbar">
+    <a class="brand" href="./"><img src="brujula.svg" width="38" height="38" alt="">Meridiano</a>
+    <span id="network" class="badge"><i></i><span id="network-text">Comprobando red</span></span>
+  </div></header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">Explorador de ubicación</h1>
+      <p>Encuentra tu posición en el mapa y sigue tu recorrido hasta el destino.</p></div>
+      <img class="rose" src="brujula.svg" alt="">
+    </section>
+    <div class="workspace">
+      <section class="card map-card" aria-labelledby="map-title">
+        <div class="map-heading"><h2 id="map-title"><svg class="icon"><use href="#map-icon"/></svg>Mapa interactivo</h2>
+          <span id="view-label">Vista inicial · CDMX</span></div>
+        <div class="map-area">
+          <div id="map" aria-label="Mapa interactivo. Usa las flechas para desplazarte. Al elegir destino, Intro fija el punto central."></div>
+          <span id="pick-hint" class="pick-hint" hidden>Toca el mapa para fijar tu destino</span>
+          <div class="map-compass" aria-hidden="true"><b>N</b><span>▲</span></div>
+          <p id="tile-note" class="tile-note" role="status" hidden></p>
+        </div>
+        <div class="legend"><span><i class="place-dot"></i>Tu ubicación</span><span><i class="dest-dot"></i>Destino</span></div>
+      </section>
+      <aside>
+        <section class="card panel" aria-labelledby="position-title">
+          <h2 id="position-title"><span class="icon-box"><svg class="icon"><use href="#pin"/></svg></span>Mi ubicación</h2>
+          <p id="status" role="status">Pulsa el botón para obtener tu posición.</p>
+          <div id="geo-alert" class="geo-alert" role="alert" hidden>
+            <span class="alert-icon" aria-hidden="true">!</span>
+            <div><strong id="alert-title"></strong><p id="alert-detail"></p></div>
+          </div>
+          <dl class="coordinates"><div><dt>Latitud</dt><dd id="latitude">—</dd></div><div><dt>Longitud</dt><dd id="longitude">—</dd></div></dl>
+          <p id="accuracy" class="meta" hidden></p>
+          <button id="locate" class="primary"><svg class="icon"><use href="#target"/></svg><span id="locate-label">Obtener ubicación</span></button>
+          <button id="track" class="toggle-row" aria-pressed="false"><svg class="icon"><use href="#waves"/></svg>Seguimiento continuo<span class="switch"></span></button>
+        </section>
+        <section class="card panel destination" aria-labelledby="destination-title">
+          <h2 id="destination-title"><span class="icon-box"><svg class="icon"><use href="#flag"/></svg></span>Destino</h2>
+          <p id="destination-status" role="status">Toca un punto del mapa para fijar tu destino.</p>
+          <button id="choose" class="secondary" aria-pressed="false">Elegir destino</button>
+          <button id="vibration" class="toggle-row" aria-pressed="false">Vibrar al llegar<span class="switch"></span></button>
+          <small id="vibration-hint" class="meta"></small>
+        </section>
+      </aside>
+    </div>
+    <footer>
+      <span>Meridiano · Mi portafolio en <a href="https://coxidev.me/">coxidev.me</a></span>
+      <button id="install" class="secondary" type="button" hidden>Instalar app</button>
+      <span id="cache-status" role="status">Preparando caché local…</span>
+      <p id="install-help" role="status" hidden></p>
+    </footer>
+  </main>
+</body>
+</html>
