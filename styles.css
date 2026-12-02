@@ -16,7 +16,8 @@ body { margin: 0; }
 [hidden], .symbols { display: none !important; }
 header { background: #fffef9; border-bottom: 1px solid var(--border); }
 main, .topbar { width: min(1260px, 92%); margin: auto; }
-.topbar { min-height: 74px; display: flex; justify-content: space-between; align-items: center; }
+.topbar { min-height: 74px; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-block: .45rem; }
+.topbar .brand { margin-right: auto; }
 .brand { display: inline-flex; gap: .65rem; align-items: center; color: var(--forest); text-decoration: none; font: bold 1.65rem Georgia, serif; letter-spacing: -.055em; }
 .badge { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid #c5dac9; border-radius: 2rem; padding: .35rem .75rem; color: #365b48; font-size: .85rem; background: #edf5e9; }
 .badge i, .place-dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #388266; }
